@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Business Profile Fix-It Checklist | Make Your Local Business Easier to Find</title>
+    <meta name="description" content="The complete guide to optimizing your Google Business Profile. 50-point audit checklist, templates, scripts, and weekly posting prompts to attract more local customers.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Color Palette - Professional Blue & Orange */
+            --primary: #1E40AF;
+            --primary-light: #3B82F6;
+            --primary-dark: #1E3A8A;
+            --accent: #F97316;
+            --accent-light: #FB923C;
+            --accent-dark: #EA580C;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            
+            /* Neutrals */
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            
+            /* Spacing */
+            --section-padding: 80px 20px;
+            --container-width: 1200px;
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-800);
+            line-height: 1.6;
+            background: var(--gray-50);
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            max-width: var(--container-width);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-600);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 20px 80px;
+            background: linear-gradient(135deg, var(--gray-50) 0%, #DBEAFE 50%, var(--gray-50) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(30, 64, 175, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 1px solid var(--gray-200);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-badge i {
+            color: var(--warning);
+        }
+
+        .hero h1 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 3rem;
+            line-height: 1.2;
+            color: var(--gray-900);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            margin-bottom: 32px;
+            max-width: 540px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--gray-700);
+            border: 1px solid var(--gray-300);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-50);
+            border-color: var(--gray-400);
+        }
+
+        .hero-social-proof {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .social-proof-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .social-proof-item i {
+            color: var(--success);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-xl);
+            padding: 32px;
+            transform: rotate(2deg);
+            transition: transform 0.3s;
+        }
+
+        .hero-card:hover {
+            transform: rotate(0deg);
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .hero-card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .hero-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .hero-card-subtitle {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .checklist-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .checklist-item:hover {
+            background: var(--gray-100);
+        }
+
+        .checklist-check {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .checklist-check.checked {
+            background: var(--success);
+            color: white;
+        }
+
+        .checklist-check.unchecked {
+            background: var(--gray-200);
+            color: var(--gray-400);
+        }
+
+        .checklist-text {
+            font-size: 0.95rem;
+            color: var(--gray-700);
+        }
+
+        /* Problem Section */
+        .problems {
+            padding: var(--section-padding);
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 60px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--gray-100);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 2.25rem;
+            color: var(--gray-900);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .problem-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            transition: all 0.3s;
+        }
+
+        .problem-card:hover {
+            border-color: var(--gray-200);
+            box-shadow: var(--shadow);
+            transform: translateY(-4px);
+        }
+
+        .problem-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .problem-icon.warning {
+            background: #FEF3C7;
+            color: var(--warning);
+        }
+
+        .problem-icon.danger {
+            background: #FEE2E2;
+            color: var(--danger);
+        }
+
+        .problem-icon.info {
+            background: #DBEAFE;
+            color: var(--primary);
+        }
+
+        .problem-card h3 {
+            font-size: 1.2rem;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+        }
+
+        .problem-card p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+        }
+
+        /* What's Inside Section */
+        .whats-inside {
+            padding: var(--section-padding);
+            background: linear-gradient(180deg, var(--gray-50) 0%, white 100%);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .content-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            padding: 28px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .content-card:hover {
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .content-card:hover::before {
+            opacity: 1;
+        }
+
+        .content-card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gray-100);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            transition: all 0.3s;
+        }
+
+        .content-card:hover .content-card-icon {
+            background: var(--primary);
+            color: white;
+        }
+
+        .content-card h3 {
+            font-size: 1.1rem;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        .content-card p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+
+        .content-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .content-card-stat {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .bonus-bar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: var(--border-radius-lg);
+            padding: 32px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .bonus-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .bonus-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .bonus-text h3 {
+            font-size: 1.25rem;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .bonus-text p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+
+        .bonus-features {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .bonus-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-weight: 500;
+        }
+
+        .bonus-feature i {
+            color: var(--success);
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: var(--section-padding);
+            background: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--accent);
+            color: white;
+            padding: 6px 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            transform: rotate(45deg);
+            letter-spacing: 0.5px;
+        }
+
+        .pricing-header {
+            padding: 32px;
+            text-align: center;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .pricing-card.featured .pricing-header {
+            background: var(--gray-50);
+        }
+
+        .pricing-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        .pricing-description {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 20px;
+        }
+
+        .pricing-price {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .price-currency {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .price-amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1;
+        }
+
+        .pricing-features {
+            padding: 32px;
+        }
+
+        .pricing-features ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--gray-700);
+        }
+
+        .pricing-features li i {
+            color: var(--success);
+            font-size: 1.1rem;
+            margin-top: 2px;
+        }
+
+        .pricing-features li.disabled {
+            color: var(--gray-400);
+        }
+
+        .pricing-features li.disabled i {
+            color: var(--gray-300);
+        }
+
+        .pricing-cta {
+            padding: 0 32px 32px;
+        }
+
+        .pricing-cta .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .pricing-card.featured .btn-primary {
+            background: var(--primary);
+            box-shadow: 0 4px 14px rgba(30, 64, 175, 0.4);
+        }
+
+        .pricing-note {
+            text-align: center;
+            margin-top: 32px;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .pricing-note i {
+            margin-right: 6px;
+        }
+
+        /* Comparison Section */
+        .comparison {
+            padding: var(--section-padding);
+            background: var(--gray-50);
+        }
+
+        .comparison-table {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .comparison-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            background: var(--gray-900);
+            color: white;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .comparison-header > div {
+            padding: 20px;
+        }
+
+        .comparison-header > div:first-child {
+            text-align: left;
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-row > div {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comparison-row > div:first-child {
+            justify-content: flex-start;
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        .comparison-row > div:not(:first-child) {
+            font-size: 0.9rem;
+        }
+
+        .comparison-row:nth-child(even) {
+            background: var(--gray-50);
+        }
+
+        .comparison-check {
+            color: var(--success);
+            font-size: 1.25rem;
+        }
+
+        .comparison-x {
+            color: var(--gray-300);
+            font-size: 1.25rem;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: var(--section-padding);
+            background: white;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 24px;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.2s;
+        }
+
+        .faq-question:hover {
+            background: var(--gray-100);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s;
+            color: var(--gray-500);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer-content {
+            padding: 0 24px 20px;
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .final-cta .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta h2 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .final-cta p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta .btn {
+            background: white;
+            color: var(--primary);
+            padding: 18px 40px;
+            font-size: 1.1rem;
+        }
+
+        .final-cta .btn:hover {
+            background: var(--gray-100);
+            transform: translateY(-2px);
+        }
+
+        .final-cta-meta {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .final-cta-meta span {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .final-cta-meta i {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px 20px;
+            background: var(--gray-900);
+            text-align: center;
+        }
+
+        .footer p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .footer-links a {
+            color: var(--gray-500);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-cta-group {
+                justify-content: center;
+            }
+
+            .hero-social-proof {
+                justify-content: center;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+            }
+
+            .pricing-card.featured {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 120px 20px 60px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.75rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bonus-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .bonus-content {
+                flex-direction: column;
+            }
+
+            .bonus-features {
+                justify-content: center;
+            }
+
+            .comparison-header,
+            .comparison-row {
+                grid-template-columns: 1.5fr 1fr 1fr;
+                font-size: 0.85rem;
+            }
+
+            .final-cta h2 {
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-cta-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .social-proof-item {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <span>Fix-It Checklist</span>
+            </a>
+            <div class="nav-links">
+                <a href="#whats-inside">What's Inside</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a href="#pricing" class="nav-cta">Get the Checklist</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Trusted by 2,400+ Local Businesses</span>
+                </div>
+                <h1>The <span>Google Business Profile</span> Fix-It Checklist</h1>
+                <p class="hero-subtitle">Make your local business easier to find, trust, and contact. The complete system for optimizing your Google Business Profile and attracting more customers in your area.</p>
+                <div class="hero-cta-group">
+                    <a href="#pricing" class="btn btn-primary">
+                        <i class="fas fa-download"></i>
+                        Get Instant Access
+                    </a>
+                    <a href="#whats-inside" class="btn btn-secondary">
+                        <i class="fas fa-list-check"></i>
+                        View Contents
+                    </a>
+                </div>
+                <div class="hero-social-proof">
+                    <div class="social-proof-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>8 Comprehensive Documents</span>
+                    </div>
+                    <div class="social-proof-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>50-Point Audit Checklist</span>
+                    </div>
+                    <div class="social-proof-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>52 Weeks of Content Ideas</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <div class="hero-card-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <div class="hero-card-title">Profile Audit</div>
+                            <div class="hero-card-subtitle">50 checkpoints to complete</div>
+                        </div>
+                    </div>
+                    <div class="checklist-preview">
+                        <div class="checklist-item">
+                            <div class="checklist-check checked">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="checklist-text">Business categories optimized</span>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-check checked">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="checklist-text">Photos uploaded and verified</span>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-check checked">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="checklist-text">Service descriptions complete</span>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-check unchecked">
+                                <i class="fas fa-minus"></i>
+                            </div>
+                            <span class="checklist-text">Review request system active</span>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-check unchecked">
+                                <i class="fas fa-minus"></i>
+                            </div>
+                            <span class="checklist-text">Weekly posting schedule set</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problems" id="problems">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    The Problem
+                </div>
+                <h2>Is Your Google Business Profile Working Against You?</h2>
+                <p>Most local businesses have Google listings that are incomplete, outdated, or simply invisible to potential customers searching for their services.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon warning">
+                        <i class="fas fa-eye-slash"></i>
+                    </div>
+                    <h3>Invisible to Searches</h3>
+                    <p>Your profile exists, but it never appears when customers search for businesses like yours. You're losing leads every single day without knowing it.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon danger">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                    <h3>Zero Customer Trust</h3>
+                    <p>No photos, no reviews, and a blank description signal to customers that your business isn't active or legitimate. They choose competitors instead.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon danger">
+                        <i class="fas fa-phone-slash"></i>
+                    </div>
+                    <h3>Missed Phone Calls</h3>
+                    <p>Even when customers find you, missing information or broken links mean they can't figure out how to contact you. Those calls go to your competitors.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon warning">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Lost Map Visibility</h3>
+                    <p>Your business doesn't appear in the Google Maps "local pack" for your area. Customers driving nearby never see your location as an option.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What's Inside Section -->
+    <section class="whats-inside" id="whats-inside">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">
+                    <i class="fas fa-folder-open"></i>
+                    What's Inside
+                </div>
+                <h2>Everything You Need to Fix Your Google Business Profile</h2>
+                <p>Eight comprehensive documents that walk you through every aspect of profile optimization, from audits to ongoing maintenance.</p>
+            </div>
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="content-card-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>50-Point Audit Checklist</h3>
+                    <p>A complete checklist covering every element of your Google Business Profile that needs attention.</p>
+                    <div class="content-card-meta">
+                        <span class="content-card-stat"><i class="fas fa-list-ol"></i> 50 Checkpoints</span>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <div class="content-card-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Photo Upload Checklist</h3>
+                    <p>Step-by-step guidance for uploading photos that attract customers and build trust.</p>
+                    <div class="content-card-meta">
+                        <span class="content-card-stat"><i class="fas fa-image"></i> Visual Strategy</span>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <div class="content-card-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Service Description Templates</h3>
+                    <p>Ready-to-use templates for writing service descriptions that convert browsers to customers.</p>
+                    <div class="content-card-meta">
+                        <span class="content-card-stat"><i class="fas fa-copy"></i> 4 Templates</span>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <div class="content-card-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <h3>Review Request Scripts</h3>
+                    <p>Word-for-word scripts for requesting Google reviews via text, email, phone, and in-person.</p>
+                    <div class="content-card-meta">
+                        <span class="content-card-stat"><i class="fas fa-microphone-alt"></i> 5 Scripts</span>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <div class="content-card-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Weekly Posting Prompts</h3>
+                    <p>52 weeks of content ideas for Google Posts that keep your profile active and engaging.</p>
+                    <div class="content-card-meta">
+                        <span class="content-card-stat"><i class="fas fa-calendar-week"></i> Full Year</span>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <div class="content-card-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>FAQ Template</h3>
+                    <p>Pre-written answers to the most common questions customers ask about local businesses.</p>
+                    <div class="content-card-meta">
+                        <span class="content-card-stat"><i class="fas fa-question"></i> 25+ Questions</span>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <div class="content-card-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Local Keyword Checklist</h3>
+                    <p>Research framework for finding the keywords that help customers in your area find your business.</p>
+                    <div class="content-card-meta">
+                        <span class="content-card-stat"><i class="fas fa-tags"></i> Keyword Research</span>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <div class="content-card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Optimization Tracker</h3>
+                    <p>Spreadsheet template for tracking your progress and measuring results over time.</p>
+                    <div class="content-card-meta">
+                        <span class="content-card-stat"><i class="fas fa-table"></i> Track Progress</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bonus-bar">
+                <div class="bonus-content">
+                    <div class="bonus-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="bonus-text">
+                        <h3>Included with Every Purchase</h3>
+                        <p>Lifetime updates, instant digital delivery, and no complicated setup required.</p>
+                    </div>
+                </div>
+                <div class="bonus-features">
+                    <div class="bonus-feature">
+                        <i class="fas fa-check"></i>
+                        <span>Instant Download</span>
+                    </div>
+                    <div class="bonus-feature">
+                        <i class="fas fa-check"></i>
+                        <span>Lifetime Access</span>
+                    </div>
+                    <div class="bonus-feature">
+                        <i class="fas fa-check"></i>
+                        <span>PDF Format</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">
+                    <i class="fas fa-tag"></i>
+                    Pricing
+                </div>
+                <h2>Simple, Transparent Pricing</h2>
+                <p>Choose the package that fits your needs. Both include everything you need to get started.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="pricing-name">Starter</div>
+                        <div class="pricing-description">Essential documents for profile optimization</div>
+                        <div class="pricing-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">17</span>
+                        </div>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>50-Point Audit Checklist</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Photo Upload Checklist</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Service Description Templates</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Review Request Scripts</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Weekly Posting Prompts</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>FAQ Template</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Local Keyword Checklist</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Profile Optimization Tracker</span>
+                            </li>
+                            <li class="disabled">
+                                <i class="fas fa-times"></i>
+                                <span>AI Prompts (25 prompts)</span>
+                            </li>
+                            <li class="disabled">
+                                <i class="fas fa-times"></i>
+                                <span>Review Templates (15 extras)</span>
+                            </li>
+                            <li class="disabled">
+                                <i class="fas fa-times"></i>
+                                <span>30-Day Quick Start Guide</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pricing-cta">
+                        <a href="#" class="btn btn-secondary">
+                            <i class="fas fa-shopping-cart"></i>
+                            Get Starter Package
+                        </a>
+                    </div>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-header">
+                        <div class="pricing-name">Premium</div>
+                        <div class="pricing-description">Complete toolkit with AI-powered prompts</div>
+                        <div class="pricing-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">47</span>
+                        </div>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Everything in Starter</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>25 AI-Powered Prompts</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>15 Additional Review Templates</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>30-Day Quick Start Guide</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Priority Support Access</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Exclusive Content Updates</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Advanced Optimization Tactics</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Customizable Templates</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Bonus Resources Library</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Community Access</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Lifetime Priority Updates</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pricing-cta">
+                        <a href="#" class="btn btn-primary">
+                            <i class="fas fa-crown"></i>
+                            Get Premium Package
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <p class="pricing-note">
+                <i class="fas fa-lock"></i>
+                Secure payment via Stripe. Instant digital delivery. 30-day money-back guarantee.
+            </p>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison" id="comparison">
+        <div class="container">
+            <div class="section-header">
+                <h2>What's Included in Each Package</h2>
+            </div>
+            <div class="comparison-table">
+                <div class="comparison-header">
+                    <div>Feature</div>
+                    <div>Starter</div>
+                    <div>Premium</div>
+                </div>
+                <div class="comparison-row">
+                    <div>50-Point Audit Checklist</div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                </div>
+                <div class="comparison-row">
+                    <div>Photo Upload Checklist</div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                </div>
+                <div class="comparison-row">
+                    <div>Service Description Templates</div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                </div>
+                <div class="comparison-row">
+                    <div>Review Request Scripts</div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                </div>
+                <div class="comparison-row">
+                    <div>Weekly Posting Prompts (52 Weeks)</div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                </div>
+                <div class="comparison-row">
+                    <div>FAQ Template</div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                </div>
+                <div class="comparison-row">
+                    <div>Local Keyword Checklist</div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                </div>
+                <div class="comparison-row">
+                    <div>Profile Optimization Tracker</div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                </div>
+                <div class="comparison-row">
+                    <div>AI-Powered Prompts (25 Total)</div>
+                    <div><i class="fas fa-times comparison-x"></i></div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                </div>
+                <div class="comparison-row">
+                    <div>Additional Review Templates (15)</div>
+                    <div><i class="fas fa-times comparison-x"></i></div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                </div>
+                <div class="comparison-row">
+                    <div>30-Day Quick Start Guide</div>
+                    <div><i class="fas fa-times comparison-x"></i></div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                </div>
+                <div class="comparison-row">
+                    <div>Lifetime Updates</div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                    <div><i class="fas fa-check comparison-check"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">
+                    <i class="fas fa-question-circle"></i>
+                    FAQ
+                </div>
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What exactly do I get when I purchase?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            You'll receive 8 comprehensive PDF documents covering all aspects of Google Business Profile optimization. The Starter package includes the audit checklist, photo upload guide, service templates, review scripts, weekly prompts, FAQ template, keyword checklist, and optimization tracker. The Premium package includes all of these plus 25 AI-powered prompts, 15 additional review templates, and a 30-day quick start guide.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do I need any technical skills to use this checklist?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Not at all. This checklist is designed for local business owners who may not have marketing or technical backgrounds. Each document provides clear, step-by-step instructions that you can follow regardless of your experience level. If you can use Google, you can use this checklist.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How is this delivered?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Immediately after purchase, you'll receive download links via email. All documents are in PDF format, which you can read on any device—computer, tablet, phone, or print them out if you prefer paper copies. No special software is required.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is there a money-back guarantee?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes. We offer a 30-day money-back guarantee. If you work through the checklist and don't find it valuable, simply contact us within 30 days of purchase for a full refund. No questions asked, no hard feelings.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How long does it take to complete the checklist?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            The initial audit takes about 30-60 minutes depending on how thorough you want to be. The optimization work itself can be completed over a weekend or spread across several weeks. Our Premium package includes a 30-day quick start guide that breaks everything into manageable daily tasks.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What types of businesses is this for?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            This checklist works for any local business with a physical location or service area. Plumbers, dentists, restaurants, salons, attorneys, contractors, realtors, accountants, mechanics—any business that relies on local customers finding them on Google Maps and search results.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do I get free updates?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes. Google updates their platform regularly, and we update our materials accordingly. When we add new documents or significantly revise existing ones, you'll receive the updated versions automatically at no additional cost.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta" id="cta">
+        <div class="container">
+            <h2>Ready to Make Your Business Easier to Find?</h2>
+            <p>Stop losing customers to competitors who show up in Google Maps while you don't. Start optimizing your profile today.</p>
+            <a href="#pricing" class="btn">
+                <i class="fas fa-rocket"></i>
+                Get Started Now
+            </a>
+            <div class="final-cta-meta">
+                <span><i class="fas fa-clock"></i> Takes 30-60 Minutes to Audit</span>
+                <span><i class="fas fa-check"></i> No Technical Skills Required</span>
+                <span><i class="fas fa-shield-alt"></i> 30-Day Money-Back Guarantee</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Google Business Profile Fix-It Checklist. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // FAQ accordion functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                });
+                
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
